@@ -52,7 +52,7 @@ d'après la table ci-dessus. L'agent orchestrateur lance le sous-agent avec la c
 par exemple :
 
 ```bash
-export GEMINI_API_KEY=...   # requis avant le démarrage du serveur Omnigent, voir Limites connues
+./scripts/omni-server.sh   # charge GEMINI_API_KEY depuis .env et (re)lance le serveur Omnigent
 omnigent run --harness antigravity -p "<tâche précise, ex. : coder la carte de prix Pro du module pricing>"
 ```
 
@@ -65,11 +65,16 @@ omnigent run --harness claude-sdk -p "<même tâche, reprise après échec de l'
 
 ## Limites connues
 
-- **Gemini (`antigravity`)** : la variable `GEMINI_API_KEY` doit être **exportée dans l'environnement
-  avant le démarrage du serveur Omnigent**, pas seulement configurée via `omnigent setup`. Si le
-  serveur a déjà démarré sans la variable, relancer après l'avoir exportée (`export GEMINI_API_KEY=...`).
+- **Gemini (`antigravity`)** : la variable `GEMINI_API_KEY` doit être présente dans l'environnement
+  **avant le démarrage du serveur Omnigent**, pas seulement configurée via `omnigent setup`. Ajoute-la
+  au `.env` local puis lance `./scripts/omni-server.sh` (au lieu d'`omnigent server start` directement) :
+  il charge le `.env` et démarre le serveur avec la variable déjà exportée, sans manipulation manuelle.
   Sans ça, l'échec observé est : `Error: inner executor error: Antigravity agent setup failed: A Gemini
   API key is required.`
+- **Quota gratuit Gemini très bas** : le tier gratuit observé limite à **5 requêtes** avant un `429
+  Quota exceeded` (modèle `gemini-3.5-flash` à cette date). Deux agents en parallèle l'épuisent vite.
+  C'est exactement le cas que la règle d'escalade (ci-dessus) couvre : sur un 429, l'orchestrateur
+  (Claude) reprend la tâche sans attendre.
 - **Codex et Pi (gateway Groq)** : non fonctionnels actuellement à cause du bug Omnigent connu **#2272**
   sur le mécanisme gateway générique (utilisé pour brancher un fournisseur type Groq/Ollama/OpenRouter
   en URL custom). Ne pas les utiliser tant que ce bug n'est pas corrigé dans une version plus récente
