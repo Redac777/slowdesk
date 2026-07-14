@@ -1,0 +1,23 @@
+# CODEOWNERS — qui possède quoi.
+# Toute PR touchant un chemin ci-dessous réclame AUTOMATIQUEMENT la revue de l'owner indiqué.
+# Syntaxe : <chemin>   @pseudo-github   (le dernier motif qui matche gagne).
+#
+# IMPORTANT : les owners doivent être de VRAIS comptes/équipes GitHub ayant accès en écriture au repo.
+# Un handle inexistant (ex. un persona fictif de simulation) est ignoré par GitHub → le verrou ne
+# s'applique pas. Pour ajouter/modifier un collaborateur, voir CONTRIBUTING §« Gérer les collaborateurs ».
+
+# Fichiers de loi = revus par le/les responsable(s) du projet
+/CLAUDE.md               @Redac777
+/constitution.md         @Redac777
+/docs/                   @Redac777
+/.github/                @Redac777
+
+# Un module = un owner (généré depuis la table module → owner).
+# Modèle owner-gated : UN SEUL owner par ligne, pas de co-propriété par défaut. Chaque owner self-merge
+# sa zone ; une intrusion d'un non-owner exige son approbation (voir CONTRIBUTING §« Modèle de revue »).
+/src/modules/layout/          @Redac777
+/src/modules/hero/            @Redac777
+/src/modules/features/        @Redac777
+/src/modules/how-it-works/    @Redac777
+/src/modules/pricing/         @Redac777
+/src/modules/waitlist/        @Redac777

@@ -1,0 +1,25 @@
+{
+  "_comment": "Config de la couche collaboration greffée par collab-kit. Elle PILOTE l'outillage (check-scope, new-task, add/remove-collab) sans rien coder en dur. Versionnée (partagée par l'équipe). Ne mets aucun secret ici : les secrets vivent dans .env (gitignoré).",
+
+  "prodBranch": "main",
+  "baseBranch": "dev_branch",
+
+  "_scopes_comment": "Un scope = une frontière de propriété (un module possédé par UN owner). `path` = le VRAI dossier du projet. Un fichier appartient au scope dont le chemin est le plus long préfixe qui matche. Cette carte est la source de CODEOWNERS et du garde-fou de périmètre.",
+  "scopes": [
+    { "name": "layout", "path": "src/modules/layout", "owner": "@Redac777" },
+    { "name": "hero", "path": "src/modules/hero", "owner": "@Redac777" },
+    { "name": "features", "path": "src/modules/features", "owner": "@Redac777" },
+    { "name": "how-it-works", "path": "src/modules/how-it-works", "owner": "@Redac777" },
+    { "name": "pricing", "path": "src/modules/pricing", "owner": "@Redac777" },
+    { "name": "waitlist", "path": "src/modules/waitlist", "owner": "@Redac777" }
+  ],
+
+  "_commands_comment": "Les VRAIES commandes de la toolchain du projet (jamais inventées).",
+  "commands": {
+    "install": "npm install",
+    "lint": "npm run lint",
+    "typecheck": "tsc --noEmit",
+    "test": "npm test",
+    "build": "npm run build"
+  }
+}
